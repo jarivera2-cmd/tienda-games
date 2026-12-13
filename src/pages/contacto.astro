@@ -1,0 +1,196 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Contacto | Tienda Games">
+  <main class="contenedor-contacto">
+    <section class="area-formulario">
+      <h2>Escríbenos</h2>
+      <p>¿Buscas un juego en específico, preventas o soporte con tu pedido? Envíanos un mensaje.</p>
+      
+      <form class="formulario-gamer">
+        <div class="campo">
+          <label for="nombre">Nombre o GamerTag</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Ej. Alex_99" required />
+        </div>
+
+        <div class="campo">
+          <label for="correo">Correo electrónico</label>
+          <input type="email" id="correo" name="correo" placeholder="jugador@correo.com" required />
+        </div>
+
+        <div class="campo">
+          <label for="asunto">Plataforma / Motivo</label>
+          <select id="asunto" name="asunto">
+            <option value="pc">Consulta sobre juegos de PC</option>
+            <option value="consola">PlayStation / Xbox / Nintendo</option>
+            <option value="pedido">Estado de mi pedido</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" rows="4" placeholder="Escribe tu consulta aquí..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-enviar">Enviar mensaje</button>
+      </form>
+    </section>
+
+    <section class="area-faq">
+      <h2>Preguntas frecuentes</h2>
+      
+      <article class="faq-item">
+        <h3>¿Los códigos digitales se entregan al instante?</h3>
+        <p>Sí, una vez confirmado el pago, recibirás la clave de activación en tu correo en menos de 5 minutos.</p>
+      </article>
+
+      <article class="faq-item">
+        <h3>¿Hacen envíos de juegos físicos y consolas?</h3>
+        <p>Realizamos envíos a todo el Ecuador mediante Servientrega con entrega de 24 a 48 horas laborables.</p>
+      </article>
+
+      <article class="faq-item">
+        <h3>¿Tienen garantía los periféricos y consolas?</h3>
+        <p>Todos nuestros productos físicos cuentan con 1 año de garantía directa por defectos de fábrica.</p>
+      </article>
+    </section>
+
+    <aside class="area-lateral">
+      <h2>Información directa</h2>
+      
+      <div class="info-bloque">
+        <h3>Horario de atención</h3>
+        <p>Lunes a Viernes: 09:00 – 19:00</p>
+        <p>Sábados: 10:00 – 16:00</p>
+      </div>
+
+      <div class="info-bloque">
+        <h3>Ubicación</h3>
+        <p>Av. Solano y Remigio Crespo, Local 12</p>
+        <p>Cuenca, Ecuador</p>
+      </div>
+
+      <div class="info-bloque">
+        <h3>Nuestras redes</h3>
+        <ul class="lista-redes">
+          <li><strong>Discord:</strong> discord.gg/tiendagames</li>
+          <li><strong>Instagram:</strong> @tiendagames.ec</li>
+          <li><strong>WhatsApp:</strong> +593 99 123 4567</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+</Layout>
+
+<style>
+  .contenedor-contacto {
+    max-width: 1200px;
+    width: 100%;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: 2fr 1fr;
+    grid-template-areas:
+      "formulario lateral"
+      "faq lateral";
+  }
+  .area-formulario {
+    grid-area: formulario;
+    background: #1e1e2e;
+    padding: 2rem;
+    border-radius: 10px;
+    border: 1px solid #313244;
+  }
+  .area-faq {
+    grid-area: faq;
+    background: #1e1e2e;
+    padding: 2rem;
+    border-radius: 10px;
+    border: 1px solid #313244;
+  }
+  .area-lateral {
+    grid-area: lateral;
+    background: #181825;
+    padding: 2rem;
+    border-radius: 10px;
+    border: 1px solid #313244;
+    height: fit-content;
+  }
+  h2 {
+    color: #89b4fa;
+    margin-top: 0;
+    border-bottom: 1px solid #313244;
+    padding-bottom: 0.5rem;
+  }
+  .formulario-gamer {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  input, select, textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: 6px;
+    border: 1px solid #45475a;
+    background: #11111b;
+    color: #fff;
+    font-family: inherit;
+  }
+  .btn-enviar {
+    background: #a6e3a1;
+    color: #11111b;
+    font-weight: bold;
+    border: none;
+    padding: 0.9rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+  .faq-item {
+    margin-bottom: 1.2rem;
+  }
+  .faq-item h3 {
+    font-size: 1.05rem;
+    color: #f9e2af;
+    margin-bottom: 0.3rem;
+  }
+  .info-bloque {
+    margin-bottom: 1.5rem;
+  }
+  .info-bloque h3 {
+    font-size: 1.05rem;
+    color: #a6e3a1;
+    margin-bottom: 0.4rem;
+  }
+  .lista-redes {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .lista-redes li {
+    margin-bottom: 0.4rem;
+  }
+
+  @media (max-width: 768px) {
+    .contenedor-contacto {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "formulario"
+        "faq"
+        "lateral";
+    }
+    .area-formulario,
+    .area-faq,
+    .area-lateral {
+      padding: 1.25rem;
+    }
+  }
+</style>

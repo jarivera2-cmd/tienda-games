@@ -1,0 +1,83 @@
+---
+const estudios = [
+  {
+    nombre: "PixelForge Studios",
+    ciudad: "Cuenca",
+    especialidad: "Desarrollo de RPGs indie y arte pixel art 2D",
+    imagen: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600&q=80"
+  },
+  {
+    nombre: "Andes Interactive",
+    ciudad: "Quito",
+    especialidad: "Videojuegos de acción 3D y realidad virtual",
+    imagen: "https://images.unsplash.com/photo-1593508512255-86ab42a8e620?w=600&q=80"
+  },
+  {
+    nombre: "Kuntur Game Lab",
+    ciudad: "Guayaquil",
+    especialidad: "Diseño sonoro, bandas sonoras y ports para consolas",
+    imagen: "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600&q=80"
+  }
+];
+---
+
+<section class="estudios-seccion">
+  <h2>Nuestros estudios aliados</h2>
+  <p class="subtitulo">Conoce a los creadores detrás de nuestros títulos exclusivos</p>
+
+  <div class="grid-estudios">
+    {estudios.map((estudio) => (
+      <article class="tarjeta-estudio">
+        <img src={estudio.imagen} alt={estudio.nombre} class="img-estudio" />
+        <h3>{estudio.nombre}</h3>
+        <p><strong>Ciudad:</strong> {estudio.ciudad}</p>
+        <p><strong>Especialidad:</strong> {estudio.especialidad}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .estudios-seccion {
+    padding: 2rem 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .estudios-seccion h2 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    text-align: center;
+    color: #89b4fa;
+  }
+  .subtitulo {
+    text-align: center;
+    color: #a6adc8;
+    margin-bottom: 2rem;
+  }
+  .grid-estudios {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .tarjeta-estudio {
+    background-color: #1e1e2e;
+    color: #cdd6f4;
+    padding: 1.25rem;
+    border-radius: 10px;
+    border: 1px solid #313244;
+  }
+  .img-estudio {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+  }
+  .tarjeta-estudio h3 {
+    color: #a6e3a1;
+    margin: 0 0 0.6rem 0;
+  }
+  .tarjeta-estudio p {
+    margin: 0.35rem 0;
+  }
+</style>

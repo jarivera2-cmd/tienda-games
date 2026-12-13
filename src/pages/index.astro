@@ -1,11 +1,122 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import Artesanos from '../components/secciones/Artesanos.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const destacados = [
+  {
+    titulo: "Elden Ring",
+    genero: "RPG de Acción",
+    plataforma: "PC / PS5 / Xbox",
+    precio: "$59.99",
+    imagen: "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg"
+  },
+  {
+    titulo: "Cyberpunk 2077",
+    genero: "Mundo Abierto / Sci-Fi",
+    plataforma: "PC / PS5 / Xbox",
+    precio: "$49.99",
+    imagen: "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg"
+  },
+  {
+    titulo: "Hollow Knight",
+    genero: "Metroidvania / Indie",
+    plataforma: "PC / Switch / PS4",
+    precio: "$14.99",
+    imagen: "https://cdn.cloudflare.steamstatic.com/steam/apps/367520/header.jpg"
+  }
+];
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Inicio | Tienda Games">
+  <main>
+    <section class="hero">
+      <h1>Bienvenido a Tienda Games</h1>
+      <p>Los mejores videojuegos digitales y físicos para PC y consolas en Ecuador.</p>
+      <a href="/productos" class="btn-catalogo">Ver catálogo</a>
+    </section>
+
+    <section class="destacados">
+      <h2>Juegos destacados</h2>
+      <div class="grid-juegos">
+        {destacados.map((juego) => (
+          <article class="card-juego">
+            <img src={juego.imagen} alt={juego.titulo} class="img-juego" />
+            <h3>{juego.titulo}</h3>
+            <p><strong>Género:</strong> {juego.genero}</p>
+            <p><strong>Plataforma:</strong> {juego.plataforma}</p>
+            <span class="precio">{juego.precio}</span>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <Artesanos />
+  </main>
 </Layout>
+
+<style>
+  .hero {
+    text-align: center;
+    padding: 4rem 1.5rem;
+    background: #181825;
+    border-bottom: 1px solid #313244;
+  }
+  .hero h1 {
+    font-size: 2.5rem;
+    color: #a6e3a1;
+    margin-bottom: 0.5rem;
+  }
+  .btn-catalogo {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.8rem 1.5rem;
+    background: #89b4fa;
+    color: #11111b;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 8px;
+  }
+  .destacados {
+    max-width: 1200px;
+    margin: 2.5rem auto;
+    padding: 0 1.5rem;
+  }
+  .destacados h2 {
+    text-align: center;
+    color: #89b4fa;
+    margin-bottom: 1.5rem;
+  }
+  .grid-juegos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .card-juego {
+    background: #1e1e2e;
+    padding: 1.25rem;
+    border-radius: 10px;
+    border: 1px solid #313244;
+  }
+  .img-juego {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+  }
+  .card-juego h3 {
+    margin: 0 0 0.5rem 0;
+    color: #f9e2af;
+  }
+  .card-juego p {
+    margin: 0.3rem 0;
+    font-size: 0.95rem;
+  }
+  .precio {
+    display: inline-block;
+    margin-top: 0.75rem;
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: #a6e3a1;
+  }
+</style>
