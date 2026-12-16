@@ -1,75 +1,26 @@
 ---
 import Layout from '../layouts/Layout.astro';
-
-const juegos = [
-  {
-    titulo: "Elden Ring",
-    genero: "RPG de Acción",
-    plataforma: "PC / PS5 / Xbox",
-    desarrollador: "FromSoftware",
-    precio: "$59.99",
-    imagen: "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg"
-  },
-  {
-    titulo: "Cyberpunk 2077",
-    genero: "Mundo Abierto",
-    plataforma: "PC / PS5 / Xbox",
-    desarrollador: "CD Projekt Red",
-    precio: "$49.99",
-    imagen: "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg"
-  },
-  {
-    titulo: "Hollow Knight",
-    genero: "Metroidvania",
-    plataforma: "PC / Switch / PS4",
-    desarrollador: "Team Cherry",
-    precio: "$14.99",
-    imagen: "https://cdn.cloudflare.steamstatic.com/steam/apps/367520/header.jpg"
-  },
-  {
-    titulo: "God of War Ragnarök",
-    genero: "Acción / Aventura",
-    plataforma: "PS5 / PC",
-    desarrollador: "Santa Monica Studio",
-    precio: "$69.99",
-    imagen: "https://cdn.cloudflare.steamstatic.com/steam/apps/2322010/header.jpg"
-  },
-  {
-    titulo: "Red Dead Redemption 2",
-    genero: "Aventura / Western",
-    plataforma: "PC / PS4 / Xbox",
-    desarrollador: "Rockstar Games",
-    precio: "$39.99",
-    imagen: "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg"
-  },
-  {
-    titulo: "The Witcher 3: Wild Hunt",
-    genero: "RPG / Fantasía",
-    plataforma: "PC / PS5 / Switch",
-    desarrollador: "CD Projekt Red",
-    precio: "$29.99",
-    imagen: "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/header.jpg"
-  }
-];
+import { juegos } from '../data/juegos.js';
 ---
 
 <Layout title="Catálogo | Tienda Games">
   <main class="catalogo">
     <section class="cabecera-catalogo">
       <h1>Catálogo de Videojuegos</h1>
-      <p>Explora todos nuestros títulos disponibles con entrega inmediata.</p>
+      <p>Haz clic en cualquier juego para ver su ficha completa.</p>
     </section>
 
     <section class="grid-productos">
       {juegos.map((juego) => (
-        <article class="tarjeta-producto">
+        <a href={`/juegos/${juego.slug}`} class="tarjeta-producto">
           <img src={juego.imagen} alt={juego.titulo} class="img-juego" />
           <h2>{juego.titulo}</h2>
           <p><strong>Género:</strong> {juego.genero}</p>
           <p><strong>Plataforma:</strong> {juego.plataforma}</p>
           <p><strong>Estudio:</strong> {juego.desarrollador}</p>
           <p class="precio">{juego.precio}</p>
-        </article>
+          <span class="ver-mas">Ver detalle →</span>
+        </a>
       ))}
     </section>
   </main>
@@ -94,10 +45,18 @@ const juegos = [
     gap: 1.5rem;
   }
   .tarjeta-producto {
+    display: block;
+    text-decoration: none;
+    color: inherit;
     background: #1e1e2e;
     padding: 1.25rem;
     border-radius: 10px;
     border: 1px solid #313244;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .tarjeta-producto:hover {
+    transform: translateY(-4px);
+    border-color: #89b4fa;
   }
   .img-juego {
     width: 100%;
@@ -107,18 +66,23 @@ const juegos = [
     margin-bottom: 1rem;
   }
   .tarjeta-producto h2 {
-    margin: 0 0 0.6rem 0;
-    font-size: 1.25rem;
-    color: #89b4fa;
+    margin: 0 0 0.5rem 0;
+    color: #f9e2af;
   }
   .tarjeta-producto p {
     margin: 0.3rem 0;
-    font-size: 0.95rem;
   }
   .precio {
-    margin-top: 0.8rem !important;
-    font-size: 1.15rem !important;
+    margin-top: 0.75rem;
+    font-size: 1.15rem;
     font-weight: bold;
     color: #a6e3a1;
+  }
+  .ver-mas {
+    display: inline-block;
+    margin-top: 0.6rem;
+    font-size: 0.9rem;
+    color: #89b4fa;
+    font-weight: 600;
   }
 </style>
